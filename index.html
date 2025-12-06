@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4.2 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 4, Lesson 4.2: Training Data Shapes AI Thinking</div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 4.2</strong> is a core Lesson Day where students discover how human biases in training data transfer directly to AI systems. Through analysis of real-world case studies (image recognition, translation, autocomplete), students learn that AI doesn't create new biases—it amplifies existing human biases at scale. This lesson emphasizes cause-and-effect reasoning, critical analysis of technology, and application of prior knowledge about training data from Chapter 2.</p>
+            </div>
+            
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses social studies inquiry, technology literacy, and critical thinking standards through analysis of how AI systems inherit and amplify human biases from training data.
+                    </div>
+                    
+                    <h3>Social Studies - Government/Citizenship</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§113.44(c)(21)(A)</div>
+                        <div class="standard-description">Analyze how individuals, groups, and institutions are affected by perceptions, beliefs, and biases.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze how biases embedded in training data affect AI systems that then impact individuals and groups—examining cases of image recognition bias affecting people with darker skin tones and translation bias reinforcing gender stereotypes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§113.44(c)(22)(B)</div>
+                        <div class="standard-description">Apply critical-thinking skills to evaluate information and analyze sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students critically analyze case studies of AI bias, evaluating the relationship between training data sources and biased outputs, applying cause-and-effect reasoning.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§126.33(c)(5)(A)</div>
+                        <div class="standard-description">Analyze and evaluate the impact of technology on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze how biased AI systems impact society at scale, understanding that AI amplifies human biases across millions of decisions—from hiring to healthcare to criminal justice.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§126.33(c)(6)(B)</div>
+                        <div class="standard-description">Demonstrate knowledge of how technology systems are developed.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students learn how AI systems are developed through training on human-created data, and how this development process embeds human biases into technological systems.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">§110.38(b)(5)(E)</div>
+                        <div class="standard-description">Make connections to personal experiences, ideas in other texts, and society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students connect today's lesson to Chapter 2's training data concepts (knock-knock jokes), applying "garbage in, garbage out" to cultural assumptions and bias.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California Common Core State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses reading, speaking/listening, and History-Social Science standards through case study analysis and collaborative discussion about AI bias.
+                    </div>
+                    
+                    <h3>Reading Standards for Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.3</div>
+                        <div class="standard-description">Analyze how the author unfolds an analysis or series of ideas or events, including the order in which the points are made, how they are introduced and developed, and the connections that are drawn between them.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze how case studies reveal the connection between training data and AI bias, following the logical chain: human bias → training data → AI learning → biased output.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students participate in "Training Data Detective" pair work, discussing hypotheses about training data causes, and whole-class discussions about case studies.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> During share-out, students present their hypotheses about training data causes for observed biases, supporting reasoning with evidence from case studies.</div>
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.2.5</div>
+                        <div class="standard-description">Evaluate how citizens can influence public policy and shape democratic institutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Understanding how AI systems inherit bias is essential to informed citizenship; students develop knowledge needed to advocate for fair and accountable AI systems.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses Language Arts and Social Studies standards through case study analysis, collaborative discussion, and critical evaluation of AI systems.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">LAFS.910.SL.1.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students collaborate during case study analysis and "Training Data Detective" activities, building on peer hypotheses about causes of AI bias.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">LAFS.910.RI.2.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze how training data reflects the perspectives of its creators, understanding that "neutral" AI is impossible because all data reflects human viewpoints.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.C.2.10</div>
+                        <div class="standard-description">Monitor current public issues in Florida, the United States, and the world.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> AI bias is a current public issue affecting hiring, healthcare, criminal justice, and education; students develop understanding needed to engage with this issue.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.P.10.11</div>
+                        <div class="standard-description">Describe how stereotypes and prejudice may influence thinking and behavior (Psychology).</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students examine how stereotypes in training data influence AI behavior, which then can reinforce stereotypes in human thinking—a feedback loop.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Next Generation Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses ELA, Computer Science, and Social Studies standards through analysis of how AI systems inherit and amplify human biases.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9-10R8</div>
+                        <div class="standard-description">Delineate and evaluate an argument and specific claims in a text, assessing the validity of key statements by examining whether the supporting evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate the claim that "AI is objective" by examining evidence from case studies showing how training data biases transfer to AI outputs.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9-10SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students collaborate in pair work during "Training Data Detective" activity and whole-class discussions analyzing case studies.</div>
+                    </div>
+                    
+                    <h3>Computer Science & Digital Fluency</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.IC.1</div>
+                        <div class="standard-description">Evaluate the impact of computing technologies on equity, access, and influence in a global society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate how biased AI systems impact equity—examining cases where AI performs poorly for underrepresented groups due to training data gaps.</div>
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">A.5</div>
+                        <div class="standard-description">Detect possible limitations in the evidence, including sources/types of sources, and potential bias.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students learn to detect how limitations and biases in training data (the "source" for AI) create biased AI systems.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses Reading, Speaking and Listening, and Science/Technology standards through case study analysis of AI bias.
+                    </div>
+                    
+                    <h3>Reading Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CC.1.2.9-10.J</div>
+                        <div class="standard-description">Acquire and use accurately general academic and domain-specific words and phrases sufficient for reading, writing, speaking, and listening.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students acquire domain-specific vocabulary: training data, amplification, representation, bias transfer, "garbage in garbage out."</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CC.1.5.9-10.A</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions on grade-level topics.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students engage in collaborative discussions during case study analysis and "Training Data Detective" hypothesis-building activities.</div>
+                    </div>
+                    
+                    <h3>Science, Technology and Engineering Education</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.4.12.E2</div>
+                        <div class="standard-description">Evaluate the ways that technology can impact the design and operation of systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate how training data choices impact the operation of AI systems, understanding that design decisions about data have downstream consequences.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses English Language Arts and Social Science standards through collaborative analysis of AI bias case studies.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students collaborate in pair and whole-class discussions, analyzing case studies and developing hypotheses about training data causes of bias.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate the reasoning connecting training data to AI bias, assessing whether evidence from case studies supports the "garbage in, garbage out" principle.</div>
+                    </div>
+                    
+                    <h3>Social Science - Inquiry Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.4.9-12</div>
+                        <div class="standard-description">Gather and evaluate information from multiple sources while considering the credibility and accuracy of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students learn that AI's "credibility" depends on its training data sources—evaluating AI output requires understanding what data shaped it.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses English Language Arts, Social Studies, and Technology standards through analysis of how training data shapes AI behavior.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students participate in collaborative case study analysis and hypothesis development about training data causes of bias.</div>
+                    </div>
+                    
+                    <h3>Social Studies - Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.23</div>
+                        <div class="standard-description">Analyze how the U.S. Constitution protects rights through rule of law and due process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Understanding AI bias is relevant to due process concerns when AI is used in criminal justice, hiring, and other consequential decisions affecting rights.</div>
+                    </div>
+                    
+                    <h3>Technology</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TECH.9-12.ICT.3.a</div>
+                        <div class="standard-description">Demonstrate an understanding of how digital tools and systems work.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students develop understanding of how AI systems work—specifically, how they learn patterns from training data and reproduce biases present in that data.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses English Language Arts and Social Studies standards through case study analysis of AI bias and collaborative discussion.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE9-10SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students engage in pair discussions during "Training Data Detective" activity and whole-class analysis of case studies.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE9-10RI8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate the claim that AI inherits human biases by examining evidence from image recognition, translation, and autocomplete case studies.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG6</div>
+                        <div class="standard-description">Analyze the meaning and importance of each of the rights guaranteed under the Bill of Rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> AI bias has implications for civil rights and equal protection; understanding how bias enters AI systems is relevant to protecting constitutional guarantees.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses English Language Arts and Social Studies standards through collaborative analysis of AI bias case studies.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students collaborate in pair work and whole-class discussions, analyzing case studies and building shared understanding of training data's role in AI bias.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.C&G.2.4</div>
+                        <div class="standard-description">Analyze the legal system of the United States in terms of development, move toward equal protection, and adherence to rule of law.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Understanding AI bias is essential as AI increasingly affects legal decisions; biased AI threatens equal protection and rule of law principles.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">AH.H.1.3</div>
+                        <div class="standard-description">Use Historical Analysis and Interpretation to analyze issues and events.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze how historical patterns of bias become embedded in training data and perpetuated by AI systems—connecting past to present.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses English Language Arts and Social Studies standards through case study analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students collaborate in case study analysis and hypothesis development about training data causes of observed AI biases.</div>
+                    </div>
+                    
+                    <h3>Social Studies - Public Discourse</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P1.5</div>
+                        <div class="standard-description">Construct and present an argument supported with evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students construct arguments about how training data causes specific AI biases, supporting claims with evidence from case studies.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P2.3</div>
+                        <div class="standard-description">Know how to find, organize, evaluate, and interpret information.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students learn to evaluate AI-generated information by understanding that its accuracy and fairness depend on training data quality.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses English and Social Studies standards through analysis of how training data transfers human biases to AI systems.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">9.1</div>
+                        <div class="standard-description">The student will participate in, collaborate in, and report on small-group learning activities.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students work in pairs during "Training Data Detective" activity and report hypotheses about training data causes to the class.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">10.5</div>
+                        <div class="standard-description">The student will read, interpret, analyze, and evaluate nonfiction texts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze case studies of AI bias, interpreting how training data characteristics lead to biased outputs.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.8</div>
+                        <div class="standard-description">The student will apply social science skills to understand the process by which public policy is made.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Understanding AI bias is essential to public policy literacy as AI increasingly influences policy decisions in criminal justice, education, and social services.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State K-12 Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses ELA, Social Studies, and Computer Science standards through collaborative analysis of AI bias.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students collaborate in pair work and whole-class discussions analyzing case studies of AI bias and developing hypotheses.</div>
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS1.9-12</div>
+                        <div class="standard-description">Uses critical reasoning skills to analyze and evaluate positions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze and evaluate claims about AI "objectivity" using evidence from case studies showing how training data biases transfer to AI.</div>
+                    </div>
+                    
+                    <h3>Computer Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate how biased AI systems impact social and cultural practices, amplifying existing inequities at technological scale.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses English Language Arts and Social Studies standards through case study analysis and collaborative discussion about AI bias.
+                    </div>
+                    
+                    <h3>English Language Arts - Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students engage in collaborative case study analysis and "Training Data Detective" hypothesis-building activities.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Reading Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate the reasoning that connects training data to AI bias, assessing evidence from multiple case studies (image recognition, translation, autocomplete).</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS CCR SS Practice 4</div>
+                        <div class="standard-description">Communicating and critiquing conclusions—evaluate evidence, consider bias, and assess credibility.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students learn to critique AI outputs by understanding how bias in training data affects credibility of AI-generated information and decisions.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 addresses reading, speaking and listening, and language standards through case study analysis and collaborative discussion about AI bias mechanisms.
+                    </div>
+                    
+                    <h3>Reading: Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.3</div>
+                        <div class="standard-description">Analyze how the author unfolds an analysis or series of ideas or events, including the order in which the points are made, how they are introduced and developed, and the connections that are drawn between them.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze the logical chain connecting human bias → training data → AI learning → biased output, understanding how each step leads to the next.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate claims that AI is "objective" by examining evidence showing how training data biases are reproduced in AI outputs.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students collaborate in "Training Data Detective" pair work and whole-class discussions analyzing case studies of AI bias.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> During share-out, students present hypotheses about training data causes of bias, supporting claims with logical reasoning.</div>
+                    </div>
+                    
+                    <h3>Language</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.L.9-10.6</div>
+                        <div class="standard-description">Acquire and use accurately general academic and domain-specific words and phrases.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students acquire domain-specific vocabulary: training data, amplification, representation, bias transfer, "garbage in garbage out."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 strongly aligns with ISTE standards for digital citizenship and computational thinking by developing understanding of how AI systems inherit human biases.
+                    </div>
+                    
+                    <h3>Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Understanding AI bias is foundational to ethical technology use; students learn to critically evaluate AI systems rather than accepting outputs uncritically.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.d</div>
+                        <div class="standard-description">Students demonstrate an understanding of and respect for the rights and obligations of using and sharing intellectual property.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Understanding that training data comes from human sources helps students recognize the human labor and perspectives embedded in AI systems.</div>
+                    </div>
+                    
+                    <h3>Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students learn to evaluate AI credibility by understanding how training data quality and bias affect AI output accuracy and fairness.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.c</div>
+                        <div class="standard-description">Students curate information from digital resources using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze multiple case studies to draw meaningful conclusions about the pattern connecting training data to AI bias.</div>
+                    </div>
+                    
+                    <h3>Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.d</div>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps to create and test automated solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students develop understanding of how AI automation works—specifically, how AI systems learn patterns from training data and reproduce those patterns at scale.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 directly addresses CSTA standards for computing impacts, particularly regarding bias, equity, and ethical implications of AI systems.
+                    </div>
+                    
+                    <h3>Impacts of Computing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students evaluate how AI bias impacts social and cultural practices—from perpetuating gender stereotypes in translation to underserving minorities in image recognition.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students develop understanding of WHERE bias comes from (training data)—essential prerequisite knowledge for later work on reducing bias in computational artifacts.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-26</div>
+                        <div class="standard-description">Demonstrate ways a given algorithm applies to problems across disciplines.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students see how the same mechanism (training data → bias) applies across disciplines: healthcare (image recognition), language (translation), information retrieval (autocomplete).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students develop frameworks for evaluating AI systems by understanding how training data choices determine whether AI effects are beneficial or harmful.</div>
+                    </div>
+                    
+                    <h3>Data and Analysis</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-11</div>
+                        <div class="standard-description">Create interactive data visualizations using software tools to help others better understand real-world phenomena.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze the "visualization" of training data → bias flow, understanding how data characteristics create real-world phenomena (biased AI behavior).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 4.2 strongly aligns with the C3 Framework's emphasis on inquiry, analysis, and civic engagement through examination of how AI systems inherit and amplify human biases.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> "How do human biases become embedded in technology?" reflects enduring issues about the relationship between human values and technological systems.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.2.9-12</div>
+                        <div class="standard-description">Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students explore disagreements about whether AI can be "objective" and how experts interpret the relationship between training data and AI behavior.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Concepts - Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.10.9-12</div>
+                        <div class="standard-description">Analyze the impact of personal interests and perspectives on the application of civic virtues, democratic principles, and human rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students analyze how the perspectives of training data creators become embedded in AI systems that then impact civic processes and human rights.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.14.9-12</div>
+                        <div class="standard-description">Analyze historical, contemporary, and emerging means of changing societies and promoting the common good.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> AI represents an emerging means of either promoting or undermining the common good; understanding bias mechanisms is essential to ensuring AI serves society fairly.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Concepts - Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.1.9-12</div>
+                        <div class="standard-description">Analyze how incentives influence choices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students can analyze how incentives in AI development (using available data, prioritizing majority users) lead to choices that embed bias in systems.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students learn that AI's "sources" (training data) determine its outputs; evaluating AI requires understanding whose views and what contexts are represented in training data.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.2.9-12</div>
+                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students develop understanding that AI credibility depends on training data quality—a form of source evaluation essential in an AI-influenced world.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Students construct arguments about how training data causes AI bias, using evidence from multiple case studies (image recognition, translation, autocomplete).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> AI bias is examined through technical (how AI learns), social (whose data is included), and civic (how bias affects rights) lenses—an interdisciplinary analysis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 4.2 Alignment:</strong> Understanding the mechanism of AI bias is the first step toward action; students develop knowledge needed to advocate for fairer AI development and deployment.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
